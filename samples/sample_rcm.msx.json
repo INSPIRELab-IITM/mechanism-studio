@@ -1,0 +1,393 @@
+{
+ "schema": "mechanism-studio.solidworks-exchange",
+ "version": 1,
+ "created": "2026-11-30T06:02:18.672Z",
+ "name": "Double-Parallelogram_RCM",
+ "preset": "Double-Parallelogram RCM",
+ "family": "Closed-loop",
+ "units": {
+  "length": "mm",
+  "mass": "kg",
+  "angle": "rad",
+  "time": "s"
+ },
+ "pose": {
+  "mode": "start",
+  "primaryInput": 15,
+  "primaryUnit": "\u00b0"
+ },
+ "materials": {
+  "Aluminium": {
+   "density": 2700,
+   "elasticModulus": 70000000000,
+   "yieldStrength": 250000000
+  },
+  "Steel": {
+   "density": 7850,
+   "elasticModulus": 200000000000,
+   "yieldStrength": 350000000
+  }
+ },
+ "bodies": [
+  {
+   "id": "ground",
+   "name": "Ground",
+   "ground": true,
+   "segments": [
+    {
+     "label": "AD",
+     "a": [
+      0,
+      0
+     ],
+     "b": [
+      -78.5,
+      0
+     ],
+     "length": 78.5,
+     "width": 10,
+     "thickness": 5,
+     "material": "Aluminium",
+     "shape": "rect",
+     "massKg": 0.0105975
+    }
+   ],
+   "pads": [],
+   "expectedMassKg": 0
+  },
+  {
+   "id": "ABC",
+   "name": "ABC",
+   "ground": false,
+   "segments": [
+    {
+     "label": "AB",
+     "a": [
+      0,
+      0
+     ],
+     "b": [
+      144.888874,
+      38.822857
+     ],
+     "length": 150,
+     "width": 10,
+     "thickness": 5,
+     "material": "Aluminium",
+     "shape": "rect",
+     "massKg": 0.02025
+    },
+    {
+     "label": "BC",
+     "a": [
+      144.888874,
+      38.822857
+     ],
+     "b": [
+      181.280153,
+      67.769787
+     ],
+     "length": 46.5,
+     "width": 10,
+     "thickness": 5,
+     "material": "Aluminium",
+     "shape": "rect",
+     "massKg": 0.0062775
+    }
+   ],
+   "pads": [],
+   "expectedMassKg": 0.0265275
+  },
+  {
+   "id": "DE",
+   "name": "DE",
+   "ground": false,
+   "segments": [
+    {
+     "label": "DE",
+     "a": [
+      -78.5,
+      0
+     ],
+     "b": [
+      66.388874,
+      38.822857
+     ],
+     "length": 150,
+     "width": 10,
+     "thickness": 5,
+     "material": "Aluminium",
+     "shape": "rect",
+     "massKg": 0.02025
+    }
+   ],
+   "pads": [],
+   "expectedMassKg": 0.02025
+  },
+  {
+   "id": "BEG",
+   "name": "BEG",
+   "ground": false,
+   "segments": [
+    {
+     "label": "BE",
+     "a": [
+      144.888874,
+      38.822857
+     ],
+     "b": [
+      66.388874,
+      38.822857
+     ],
+     "length": 78.5,
+     "width": 10,
+     "thickness": 5,
+     "material": "Aluminium",
+     "shape": "rect",
+     "massKg": 0.0105975
+    },
+    {
+     "label": "BG",
+     "a": [
+      144.888874,
+      38.822857
+     ],
+     "b": [
+      -338.561126,
+      38.822857
+     ],
+     "length": 483.45,
+     "width": 10,
+     "thickness": 5,
+     "material": "Aluminium",
+     "shape": "rect",
+     "massKg": 0.06526575
+    }
+   ],
+   "pads": [],
+   "expectedMassKg": 0.07586325
+  },
+  {
+   "id": "CF",
+   "name": "CF",
+   "ground": false,
+   "segments": [
+    {
+     "label": "CF",
+     "a": [
+      181.280153,
+      67.769787
+     ],
+     "b": [
+      -302.169847,
+      67.769787
+     ],
+     "length": 483.45,
+     "width": 10,
+     "thickness": 5,
+     "material": "Aluminium",
+     "shape": "rect",
+     "massKg": 0.06526575
+    }
+   ],
+   "pads": [],
+   "expectedMassKg": 0.06526575
+  },
+  {
+   "id": "FGHK",
+   "name": "FGHK",
+   "ground": false,
+   "segments": [
+    {
+     "label": "FG",
+     "a": [
+      -302.169847,
+      67.769787
+     ],
+     "b": [
+      -338.561126,
+      38.822857
+     ],
+     "length": 46.5,
+     "width": 10,
+     "thickness": 5,
+     "material": "Aluminium",
+     "shape": "rect",
+     "massKg": 0.0062775
+    },
+    {
+     "label": "GH",
+     "a": [
+      -338.561126,
+      38.822857
+     ],
+     "b": [
+      -425.49445,
+      15.529143
+     ],
+     "length": 90,
+     "width": 10,
+     "thickness": 5,
+     "material": "Aluminium",
+     "shape": "rect",
+     "massKg": 0.01215
+    },
+    {
+     "label": "HK",
+     "a": [
+      -425.49445,
+      15.529143
+     ],
+     "b": [
+      -647.65739,
+      -43.999238
+     ],
+     "length": 230,
+     "width": 10,
+     "thickness": 5,
+     "material": "Aluminium",
+     "shape": "rect",
+     "massKg": 0.03105
+    }
+   ],
+   "pads": [],
+   "expectedMassKg": 0.0494775
+  }
+ ],
+ "joints": [
+  {
+   "id": "J1",
+   "type": "revolute",
+   "a": "ground",
+   "b": "ABC",
+   "p": [
+    0,
+    0
+   ],
+   "dir": null,
+   "locked": false,
+   "lockPoint": null
+  },
+  {
+   "id": "J2",
+   "type": "revolute",
+   "a": "ground",
+   "b": "DE",
+   "p": [
+    -78.5,
+    0
+   ],
+   "dir": null,
+   "locked": false,
+   "lockPoint": null
+  },
+  {
+   "id": "J3",
+   "type": "revolute",
+   "a": "ABC",
+   "b": "BEG",
+   "p": [
+    144.888874,
+    38.822857
+   ],
+   "dir": null,
+   "locked": false,
+   "lockPoint": null
+  },
+  {
+   "id": "J4",
+   "type": "revolute",
+   "a": "ABC",
+   "b": "CF",
+   "p": [
+    181.280153,
+    67.769787
+   ],
+   "dir": null,
+   "locked": false,
+   "lockPoint": null
+  },
+  {
+   "id": "J5",
+   "type": "revolute",
+   "a": "DE",
+   "b": "BEG",
+   "p": [
+    66.388874,
+    38.822857
+   ],
+   "dir": null,
+   "locked": false,
+   "lockPoint": null
+  },
+  {
+   "id": "J6",
+   "type": "revolute",
+   "a": "BEG",
+   "b": "FGHK",
+   "p": [
+    -338.561126,
+    38.822857
+   ],
+   "dir": null,
+   "locked": false,
+   "lockPoint": null
+  },
+  {
+   "id": "J7",
+   "type": "revolute",
+   "a": "CF",
+   "b": "FGHK",
+   "p": [
+    -302.169847,
+    67.769787
+   ],
+   "dir": null,
+   "locked": false,
+   "lockPoint": null
+  }
+ ],
+ "drives": [
+  {
+   "joint": "J1",
+   "kind": "rotary",
+   "speed": 0.5,
+   "accel": 0,
+   "start": 0.261799388,
+   "moving": "ABC",
+   "relativeTo": "ground",
+   "name": "AB"
+  }
+ ],
+ "endEffector": {
+  "body": "FGHK",
+  "p": [
+   -647.65739,
+   -43.999238
+  ]
+ },
+ "payload": {
+  "massKg": 0.05
+ },
+ "gravity": [
+  0,
+  -9.81
+ ],
+ "externalForce": [
+  2,
+  0
+ ],
+ "motion": {
+  "duration": 4.36332313,
+  "samples": 91,
+  "primaryStart": 15,
+  "primaryEnd": 140
+ },
+ "build": {
+  "layerGapMm": 1,
+  "driveMarkerDiameterMm": 2,
+  "driveMarkerHeightMm": 0.5
+ },
+ "warnings": [],
+ "studioReference": null
+}

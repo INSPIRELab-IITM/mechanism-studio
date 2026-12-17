@@ -1,0 +1,246 @@
+{
+ "schema": "mechanism-studio.solidworks-exchange",
+ "version": 1,
+ "created": "2026-11-30T06:02:19.107Z",
+ "name": "Slider-Crank",
+ "preset": "Slider-Crank",
+ "family": "Closed-loop",
+ "units": {
+  "length": "mm",
+  "mass": "kg",
+  "angle": "rad",
+  "time": "s"
+ },
+ "pose": {
+  "mode": "start",
+  "primaryInput": 0,
+  "primaryUnit": "\u00b0"
+ },
+ "materials": {
+  "Aluminium": {
+   "density": 2700,
+   "elasticModulus": 70000000000,
+   "yieldStrength": 250000000
+  },
+  "Steel": {
+   "density": 7850,
+   "elasticModulus": 200000000000,
+   "yieldStrength": 350000000
+  }
+ },
+ "bodies": [
+  {
+   "id": "ground",
+   "name": "Ground",
+   "ground": true,
+   "segments": [
+    {
+     "label": "Ground Guide",
+     "a": [
+      -87.5,
+      0
+     ],
+     "b": [
+      400,
+      0
+     ],
+     "length": 487.5,
+     "width": 12,
+     "thickness": 12,
+     "material": "Aluminium",
+     "shape": "rect",
+     "massKg": 0.18954
+    }
+   ],
+   "pads": [
+    {
+     "p": [
+      0,
+      0
+     ],
+     "size": 60,
+     "thickness": 12
+    }
+   ],
+   "expectedMassKg": 0
+  },
+  {
+   "id": "Crank",
+   "name": "Crank",
+   "ground": false,
+   "segments": [
+    {
+     "label": "Crank",
+     "a": [
+      0,
+      0
+     ],
+     "b": [
+      100,
+      0
+     ],
+     "length": 100,
+     "width": 20,
+     "thickness": 10,
+     "material": "Aluminium",
+     "shape": "rect",
+     "massKg": 0.054
+    }
+   ],
+   "pads": [],
+   "expectedMassKg": 0.054
+  },
+  {
+   "id": "Rod",
+   "name": "Rod",
+   "ground": false,
+   "segments": [
+    {
+     "label": "Connecting Rod",
+     "a": [
+      100,
+      0
+     ],
+     "b": [
+      350,
+      0
+     ],
+     "length": 250,
+     "width": 20,
+     "thickness": 10,
+     "material": "Aluminium",
+     "shape": "rect",
+     "massKg": 0.135
+    }
+   ],
+   "pads": [],
+   "expectedMassKg": 0.135
+  },
+  {
+   "id": "Slider",
+   "name": "Slider",
+   "ground": false,
+   "segments": [
+    {
+     "label": "Slider",
+     "a": [
+      325,
+      0
+     ],
+     "b": [
+      375,
+      0
+     ],
+     "length": 50,
+     "width": 20,
+     "thickness": 10,
+     "material": "Aluminium",
+     "shape": "rect",
+     "massKg": 0.027
+    }
+   ],
+   "pads": [],
+   "expectedMassKg": 0.027
+  }
+ ],
+ "joints": [
+  {
+   "id": "J1",
+   "type": "revolute",
+   "a": "ground",
+   "b": "Crank",
+   "p": [
+    0,
+    0
+   ],
+   "dir": null,
+   "locked": false,
+   "lockPoint": null
+  },
+  {
+   "id": "J2",
+   "type": "revolute",
+   "a": "Crank",
+   "b": "Rod",
+   "p": [
+    100,
+    0
+   ],
+   "dir": null,
+   "locked": false,
+   "lockPoint": null
+  },
+  {
+   "id": "J3",
+   "type": "revolute",
+   "a": "Rod",
+   "b": "Slider",
+   "p": [
+    350,
+    0
+   ],
+   "dir": null,
+   "locked": false,
+   "lockPoint": null
+  },
+  {
+   "id": "J4",
+   "type": "prismatic",
+   "a": "Slider",
+   "b": "ground",
+   "p": [
+    350,
+    0
+   ],
+   "dir": [
+    1,
+    0
+   ],
+   "locked": false,
+   "lockPoint": null
+  }
+ ],
+ "drives": [
+  {
+   "joint": "J1",
+   "kind": "rotary",
+   "speed": 2.513274123,
+   "accel": 0,
+   "start": 0,
+   "moving": "Crank",
+   "relativeTo": "ground",
+   "name": "Crank"
+  }
+ ],
+ "endEffector": {
+  "body": "Slider",
+  "p": [
+   350,
+   0
+  ]
+ },
+ "payload": {
+  "massKg": 0.05
+ },
+ "gravity": [
+  0,
+  -9.81
+ ],
+ "externalForce": [
+  2,
+  0
+ ],
+ "motion": {
+  "duration": 5,
+  "samples": 181,
+  "primaryStart": 0,
+  "primaryEnd": 720
+ },
+ "build": {
+  "layerGapMm": 1,
+  "driveMarkerDiameterMm": 2,
+  "driveMarkerHeightMm": 0.5
+ },
+ "warnings": [],
+ "studioReference": null
+}
