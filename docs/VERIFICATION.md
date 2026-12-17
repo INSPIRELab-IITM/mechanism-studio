@@ -115,6 +115,26 @@ How to read the table (the notes below on the slider-crank, RCM and verdict rule
 * **Independent benchmarks.** `analytic_benchmarks.py` models eyes and bores itself (`axial_model`) and agrees with Studio's bore exports within 0.05 % of peak on every quantity. Two Studio defects were found this way and fixed before the SOLIDWORKS run (section 9).
 * **Bores off.** With the setting off, Studio's exports and results are identical to the run in the table above section 2.1.
 
+**Rerun 2026-12-16 to 2026-12-17, add-in build `01602e5`.** The run was repeated after two changes:
+* **Studio:** the exact serial-arm section loads (section 9).
+* **Add-in:** the stricter verdict from the formulation review. A part with no compared section fails, and the moment residual and the force balance of every part at every result frame are judged at 1 %. `--inertia` now has pass limits (mass 0.5 %, centre of mass 0.1 mm, Izz 1 %).
+
+The 9 catalogue mechanisms were exported fresh from the current Studio with 4 mm joint bores and run through `--verify-all`, one mechanism per runner process. All 9 **AGREE**, and every part passes `--inertia`:
+
+| Mechanism | Worst effort | End effector | FEA sections, worst part | Force / moment residual | Worst every-frame force balance | Tolerance variants |
+|---|---|---|---|---|---|---|
+| Four-bar | 0.0003 % | 0.00016 mm | 0.47 % | 8e-6 % / 5e-5 % | 2.5e-4 % | 16, ≤ 8e-7 mm |
+| 2R planar arm | 0.0012 % | 0.00017 mm | 0.21 % | 6e-5 % / 2.3e-4 % | 1.1e-3 % | 12, ≤ 7.7e-7 mm |
+| 3R planar arm | 0.0014 % | 0.00018 mm | 0.19 % | 8e-5 % / 1.9e-4 % | 1.8e-3 % | 12, ≤ 1.2e-6 mm |
+| Slider-crank | 0.0001 % | 0.000002 mm | 0.74 % | 6.3e-4 % / 2.0e-3 % | 1.3e-2 % | 16, ≤ 3.1e-7 mm |
+| Custom open tree | 0.0000 % | 0.00010 mm | 2.45 % | 7e-6 % / 1.7e-4 % | 8.3e-4 % | 12, ≤ 1.1e-7 mm |
+| Custom R-P-R arm | 0.0032 % | 0.00006 mm | 0.28 % | 1.5e-5 % / 5.4e-5 % | 3.7e-4 % | 12, ≤ 1.6e-6 mm |
+| Custom four-bar (drawn) | 0.0000 % | 0.00002 mm | 2.23 % | 5e-6 % / 1.0e-5 % | 6.0e-4 % | 16, ≤ 8.8e-7 mm |
+| Custom two-loop | 0.0000 % | 0.00002 mm | 2.76 % | 1.5e-6 % / 5.0e-6 % | 4.3e-5 % | 16, ≤ 9.6e-7 mm |
+| RCM | 0.0000 % | 0.00013 mm | 1.50 % | 1.1e-6 % / 1.9e-4 % | 1.3e-4 % | 16, ≤ 4.0e-5 mm |
+
+The checks judged for the first time are all far inside their 1 % limits. The worst every-frame force balance is 0.013 % (slider-crank, at the first and last frames), and the worst moment residual is 0.002 %. On the catalogue, the serial-arm section fix changed Studio's exported sections by at most 0.009 % (section 3.2), so the FEA section differences are the same as in the run above. The run was stopped twice by low memory (another 2 GB was held by background programs) and resumed per mechanism. No result was affected.
+
 ## 3. Independent solvers (no shared code)
 
 Studio and SOLIDWORKS both start from Studio's exported geometry. An error in that geometry, or in Studio's mass model, would appear in both and still "agree". These checks avoid that.
